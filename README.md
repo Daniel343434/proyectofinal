@@ -8,7 +8,7 @@ Aplicación web de página única (**SPA**) desarrollada con **HTML5 semántico*
 
 ## 1. Identidad y decisiones de diseño
 
-- **Marca ficticia:** **My Parade quince & Gala** (inspirada en *Funny Girl* / *"Don't Rain on My Parade"* y la estética de marquesinas de Broadway).
+- **Marca ficticia:** **My Parade quince & Gala**.
 - **Paleta visual:** Combina tonos marfil (`#F8F5ED`), negro (`#141414`) y dorado (`#B69A60`) con acentos teatrales en rojo terciopelo/carmín (`#4A0E17`, `#7A1C28`), cuidando el contraste WCAG AA.
 - **Tipografía:** Jerarquía editorial con **Limelight** y **Poiret One** para identidad y encabezados decorativos, **Playfair Display** para títulos editoriales, **Montserrat** y **Lato** para controles e interfaz, y **Space Grotesk** para códigos y precios tabulares.
 - **Arquitectura SPA:** Un único `index.html` con navegación dinámica sin recarga gestionada por `GestorVistas` y estado centralizado en `EstadoAplicacion` / `CasaDeModas`.
