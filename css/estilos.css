@@ -142,5 +142,6 @@
 
 h1 {
     font-family: var(--fuente-editorial);
+    color: var(--color-dorado);
     font-weight: 700;
 }
