@@ -145,3 +145,64 @@ h1 {
     color: var(--color-dorado);
     font-weight: 700;
 }
+
+body {
+    background-color: var(--color-marfil);
+    font-family: var(--fuente-ui);
+}
+
+header {
+    background-color: var(--broadway-telon);
+    color: var(--color-marfil);
+    padding: 12px 20px;
+}
+
+nav {
+    background-color: var(--broadway-champagne);
+    border: 1px solid var(--color-dorado);
+}
+
+nav button {
+    background-color: var(--broadway-champagne);
+    color: var(--color-negro);
+    padding: 0.85rem;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--fuente-ui);
+    font-weight: 500;
+    outline: 2px solid transparent;
+    /* outline-offset: 2px; */
+    transition: 0.5s;
+}
+
+nav button:hover {
+    background-color: var(--broadway-carmin);
+    color: var(--color-marfil);
+    font-weight: 600;
+    outline: 2px solid var(--broadway-oro-brillo);
+}
+
+nav button:focus-visible {
+    outline: 2px solid var(--broadway-oro-brillo);
+    background-color: var(--broadway-carmin);
+    color: var(--color-marfil);
+}
+
+footer {
+    background-color: var(--broadway-carbon);
+    color: var(--color-marfil);
+}
+
+nav button.is-active {
+    background-color: var(--broadway-carmin);
+    color: var(--color-marfil);
+    border: 1px solid var(--broadway-oro-brillo);
+}
+
+.logo {
+    border: 2px solid var(--broadway-oro-brillo);
+    border-radius: 2px;
+}
+
+main {}
