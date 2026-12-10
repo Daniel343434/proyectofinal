@@ -16,6 +16,7 @@
             <img src="recursos/imagenes/logo.jpeg" alt="Emblema teatral de My Parade quince & Gala" class="logo" />
         </figure>
         <h1>My Parade quince & Gala</h1>
+        <button type="button" data-vista="backstage" class="btn-backstage">Backstage</button>
         <button type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu-principal" class="btn-menu">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor"
                 stroke-width="2" stroke-linecap="round">
@@ -26,23 +27,52 @@
         </button>
     </header>
     <div class="contenedor">
-        <nav id="menu-principal">
-            <button type="button">Inicio</button>
-            <button type="button">Colecciones</button>
-            <button type="button">Gala</button>
-            <button type="button">Novia</button>
-            <button type="button">XV años</button>
-            <button type="button">Personalización y cotizaciones</button>
-            <button type="button">Contenido editorial</button>
-            <button type="button">Citas</button>
-            <button type="button">Mi espacio</button>
+        <nav id="menu-principal" aria-label="Navegación principal">
+            <button type="button" data-vista="inicio">Inicio</button>
+
+            <div class="grupo-nav">
+                <button type="button" class="btn-grupo-nav" aria-expanded="false">
+                    <span>Universo Couture</span>
+                    <span class="flecha-grupo" aria-hidden="true">▾</span>
+                </button>
+                <div class="submenu-nav">
+                    <button type="button" data-vista="colecciones">Colecciones</button>
+                    <button type="button" data-vista="gala">Gala</button>
+                    <button type="button" data-vista="novia">Novia</button>
+                    <button type="button" data-vista="xvanos">XV años</button>
+                </div>
+            </div>
+
+            <div class="grupo-nav">
+                <button type="button" class="btn-grupo-nav" aria-expanded="false">
+                    <span>Arte y creación</span>
+                    <span class="flecha-grupo" aria-hidden="true">▾</span>
+                </button>
+                <div class="submenu-nav">
+                    <button type="button" data-vista="personalizacion">Personalización y cotizaciones</button>
+                    <button type="button" data-vista="tecnicas">Técnicas artesanales</button>
+                    <button type="button" data-vista="pasarelas">Pasarelas y eventos</button>
+                    <button type="button" data-vista="revista">Revista editorial</button>
+                </div>
+            </div>
+            <div class="grupo-nav">
+                <button type="button" class="btn-grupo-nav" aria-expanded="false">
+                    <span>Experiencia privada</span>
+                    <span class="flecha-grupo" aria-hidden="true">▾</span>
+                </button>
+                <div class="submenu-nav">
+                    <button type="button" data-vista="citas">Citas</button>
+                    <button type="button" data-vista="espacio">Mi espacio</button>
+                </div>
+            </div>
         </nav>
         <main></main>
     </div>
     <footer>
         <span>My Parade quince & Gala©</span>
-        <span>Angel Daniel Peralta Pérez|Braulio Maya Mandujano</span>
+        <span>Angel Daniel Peralta Pérez</span>
     </footer>
+    <script type="module" src="js/app.js"></script>
 </body>
 
 </html>

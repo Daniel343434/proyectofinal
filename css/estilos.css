@@ -160,33 +160,82 @@ header {
 nav {
     background-color: var(--broadway-champagne);
     border: 1px solid var(--color-dorado);
+    scrollbar-width: thin;
+}
+
+.btn-grupo-nav {
+    cursor: pointer;
+}
+
+.flecha-grupo {
+    font-size: 0.75rem;
+    transition: transform 0.2s ease;
+}
+
+.grupo-nav.is-open .flecha-grupo {
+    transform: rotate(180deg);
+}
+
+.submenu-nav {
+    background-color: rgba(114, 14, 30, 0.05);
+}
+
+.submenu-nav button {
+    font-size: 0.9rem;
+}
+
+.btn-backstage {
+    padding: 0.4rem 0.85rem;
+    background-color: transparent;
+    color: var(--color-marfil);
+    border: 1ps solid var(--color-dorado);
+    border-radius: 2px;
+    font-family: var(--fuente-ui);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.btn-backstage:hover,
+.btn-backstage:focus-visible {
+    background-color: var(--color-dorado);
+    color: var(--color-negro);
 }
 
 nav button {
     background-color: var(--broadway-champagne);
     color: var(--color-negro);
-    padding: 0.85rem;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.88rem;
+    line-height: 1.25;
+    letter-spacing: normal;
     border-radius: 2px;
-    border: none;
+    border: 1px solid transparent;
     cursor: pointer;
     font-family: var(--fuente-ui);
     font-weight: 500;
     outline: 2px solid transparent;
-    /* outline-offset: 2px; */
-    transition: 0.5s;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s, outline-color 0.25s;
 }
 
-nav button:hover {
-    background-color: var(--broadway-carmin);
-    color: var(--color-marfil);
-    font-weight: 600;
-    outline: 2px solid var(--broadway-oro-brillo);
-}
-
+nav button:hover,
 nav button:focus-visible {
-    outline: 2px solid var(--broadway-oro-brillo);
     background-color: var(--broadway-carmin);
     color: var(--color-marfil);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: normal;
+    outline: 2px solid var(--broadway-oro-brillo);
+}
+
+nav button.is-active {
+    background-color: var(--broadway-carmin);
+    color: var(--color-dorado);
+    font-weight: 550;
+    line-height: 1.25;
+    letter-spacing: normal;
+    border-color: var(--broadway-oro-brillo);
 }
 
 footer {
@@ -194,15 +243,265 @@ footer {
     color: var(--color-marfil);
 }
 
-nav button.is-active {
-    background-color: var(--broadway-carmin);
-    color: var(--color-marfil);
-    border: 1px solid var(--broadway-oro-brillo);
-}
-
 .logo {
     border: 2px solid var(--broadway-oro-brillo);
     border-radius: 2px;
 }
 
-main {}
+.hero-editorial {
+    border-left: 3px solid var(--color-dorado);
+    padding-left: 1.5rem;
+}
+
+.hero-editorial h2 {
+    font-family: var(--fuente-editorial);
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--broadway-telon);
+    margin: 0;
+}
+
+.hero-editorial p {
+    font-family: var(--fuente-ui);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--broadway-pizarra);
+    margin: 0;
+}
+
+.sobretitulo {
+    font-family: var(--fuente-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--broadway-carmin);
+}
+
+.tarjeta-destacado {
+    background-color: var(--broadway-champagne);
+    border: 1px solid var(--color-dorado);
+    border-radius: 2px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.tarjeta-destacado:hover {
+    border-color: var(--broadway-carmin);
+}
+
+.etiqueta-categoria {
+    font-family: var(--fuente-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--broadway-carmin);
+}
+
+.tarjeta-destacado h3 {
+    font-family: var(--fuente-editorial);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-negro);
+    margin: 0;
+}
+
+.tarjeta-destacado p {
+    font-family: var(--fuente-ui);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--broadway-pizarra);
+    margin: 0;
+}
+
+.tarjeta-destacado .precio-dato {
+    font-family: var(--fuente-dato);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--broadway-telon);
+    border-top: 1px solid var(--color-dorado);
+}
+
+.marco-imagen {
+    background-color: var(--color-marfil);
+    border: 1px solid var(--color-dorado);
+    border-radius: 2px;
+}
+
+.marco-imagen img {
+    object-fit: cover;
+}
+
+.marco-imagen--logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background-color: var(--broadway-telon);
+}
+
+.marco-imagen--logo img {
+    width: auto;
+    height: auto;
+    max-width: 75%;
+    max-height: 75%;
+    object-fit: contain;
+}
+
+.barra-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    border-bottom: 1px solid rgba(184, 151, 90, 0.35);
+    padding-bottom: 0.25rem;
+}
+
+.boton-filtro {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0.5rem 0.15rem;
+    font-family: var(--fuente-ui);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-negro);
+    opacity: 0.65;
+    cursor: pointer;
+    transition: color 0.25s, border-color 0.25s, opacity 0.25s;
+}
+
+.boton-filtro:hover,
+.boton-filtro:focus-visible {
+    background: transparent;
+    color: var(--broadway-carmin);
+    border-bottom-color: rgba(184, 151, 90, 0.55);
+    opacity: 1;
+    outline: none;
+}
+
+.boton-filtro.is-active {
+    background: transparent;
+    color: var(--broadway-telon);
+    border-bottom-color: var(--color-dorado);
+    font-weight: 600;
+    opacity: 1;
+}
+
+.franja-editorial {
+    background-color: var(--broadway-champagne);
+    border-left: 3px solid var(--broadway-carmin);
+    border-top: 1px solid rgba(184, 151, 90, 0.35);
+    border-right: 1px solid rgba(184, 151, 90, 0.35);
+    border-bottom: 1px solid rgba(184, 151, 90, 0.35);
+    padding: 1rem 1.35rem;
+}
+
+.franja-editorial p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--color-negro);
+}
+
+.panel-configuracion,
+.panel-resumen,
+.tarjeta-cotizacion {
+    background-color: var(--broadway-champagne);
+    border: 1px solid rgba(184, 151, 90, 0.35);
+    padding: 1.25rem;
+}
+
+.campo-formulario label,
+.campo-formulario>span,
+.grid-medidas label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-negro);
+}
+
+.panel-configuracion select,
+.panel-configuracion input[type="number"] {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid rgba(20, 20, 20, 0.25);
+    background-color: #fff;
+    color: var(--color-negro);
+    font-family: var(--fuente-ui);
+}
+
+.opcion-detalle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+}
+
+.opcion-detalle.is-disabled {
+    opacity: 0.45;
+}
+
+.btn-primario {
+    padding: 0.65rem 1.1rem;
+    background-color: var(--broadway-carmin);
+    color: var(--color-marfil);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-secundario {
+    padding: 0.65rem 1rem;
+    background-color: transparent;
+    color: var(--color-negro);
+    border: 1px solid var(--color-negro);
+    cursor: pointer;
+}
+
+.total-cotizacion {
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.2);
+    font-size: 1.05rem;
+}
+
+.nota-cotizacion,
+.aviso-atelier {
+    font-size: 0.85rem;
+}
+
+.aviso-atelier {
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--broadway-carmin);
+    background-color: var(--broadway-champagne);
+}
+
+.filtro-tecnica {
+    padding: 0.45rem 0.9rem;
+    background-color: transparent;
+    color: var(--color-negro);
+    border: 1px solid rgba(20, 20, 20, 0.25);
+    cursor: pointer;
+    font-family: var(--fuente-ui);
+    font-size: 0.85rem;
+}
+
+.filtro-tecnica.is-active,
+.tarjeta-tecnica.is-selected {
+    border-color: var(--broadway-carmin);
+}
+
+.filtro-tecnica.is-active {
+    background-color: var(--broadway-carmin);
+    color: var(--color-marfil);
+}
+
+.dato-taller {
+    font-size: 0.85rem;
+}
+
+.ficha-tecnica .acciones-atelier {
+    margin-top: 1rem;
+    padding-bottom: 0.25rem;
+}
