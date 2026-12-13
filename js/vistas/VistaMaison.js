@@ -34,6 +34,10 @@ export class VistaMaison {
                 ? datos.destacados
                 : datos.casaDeModas?.obtenerDestacados?.() ?? DESTACADOS_RESPALDO;
 
+        this.onVerDetalle = typeof datos.onVerDetalle === 'function'
+            ? datos.onVerDetalle
+            : null;
+
         this.datos = {
             sobretitulo: datos.sobretitulo ?? 'Temporada Alta Costura',
             titulo: datos.titulo ?? 'Donde cada entrada es el acto principal',
@@ -63,5 +67,20 @@ export class VistaMaison {
                 </div>
             </section>
         `;
+    }
+
+    despuesDeRenderizar(contenedorPrincipal) {
+        if (!contenedorPrincipal) return;
+
+        const botonesDetalle = contenedorPrincipal.querySelectorAll('[data-ver-detalle]');
+        botonesDetalle.forEach((boton) => {
+            boton.addEventListener('click', () => {
+                const idPrenda = boton.dataset.verDetalle;
+                const prendaSeleccionada = this.datos.destacados.find((p) => p.id === idPrenda);
+                if (prendaSeleccionada && this.onVerDetalle) {
+                    this.onVerDetalle(prendaSeleccionada, 'inicio');
+                }
+            });
+        });
     }
 }

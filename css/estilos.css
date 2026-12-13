@@ -188,7 +188,7 @@ nav {
     padding: 0.4rem 0.85rem;
     background-color: transparent;
     color: var(--color-marfil);
-    border: 1ps solid var(--color-dorado);
+    border: 1px solid var(--color-dorado);
     border-radius: 2px;
     font-family: var(--fuente-ui);
     font-size: 0.82rem;
@@ -504,4 +504,100 @@ footer {
 .ficha-tecnica .acciones-atelier {
     margin-top: 1rem;
     padding-bottom: 0.25rem;
+}
+
+.bloque-video-pasarela {
+    background-color: var(--broadway-champagne);
+    border: 1px solid rgba(182, 154, 96, 0.45);
+    border-radius: 2px;
+    padding: 1rem;
+}
+
+.marco-video-pasarela {
+    background-color: var(--color-negro);
+    border: 1px solid rgba(20, 20, 20, 0.2);
+}
+
+.tarjeta-evento {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.evento-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.evento-division {
+    font-family: var(--fuente-ui);
+    font-size: 0.8rem;
+    color: var(--broadway-pizarra);
+}
+
+.evento-meta {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-family: var(--fuente-ui);
+    font-size: 0.9rem;
+    color: var(--color-negro);
+}
+
+.tarjeta-destacado {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.tarjeta-destacado .precio-dato {
+    padding-top: 0.65rem;
+    margin-top: 0.25rem;
+}
+
+.btn-detalle-prenda {
+    margin-top: auto;
+    align-self: stretch;
+    text-align: center;
+    font-family: var(--fuente-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--broadway-telon);
+    background-color: transparent;
+    border: 1px solid var(--color-dorado);
+    border-radius: 2px;
+    padding: 0.6rem 0.9rem;
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.btn-detalle-prenda:hover,
+.btn-detalle-prenda:focus-visible {
+    background-color: var(--broadway-carmin);
+    border-color: var(--broadway-carmin);
+    color: var(--color-marfil);
+    outline: none;
+}
+
+.formulario-cita input[type="text"],
+.formulario-cita input[type="date"],
+.formulario-cita select,
+.formulario-cita textarea {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid rgba(20, 20, 20, 0.25);
+    background-color: var(--color-marfil);
+    color: var(--color-negro);
+    font-family: var(--fuente-ui);
+    border-radius: 2px;
+}
+
+.formulario-cita textarea {
+    resize: vertical;
 }

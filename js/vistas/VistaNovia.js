@@ -3,16 +3,22 @@ import { TarjetaPrenda } from '../componentes/TarjetaPrenda.js';
 export class VistaNovia {
     constructor(datos = {}) {
         this.casaDeModas = datos.casaDeModas ?? null;
-        this.prendas = Array.isArray(datos.prendas)
-            ? datos.prendas
-            : this.casaDeModas?.obtenerPorVista?.('novia') ?? [];
+        this.prendasIniciales = Array.isArray(datos.prendas) ? datos.prendas : [];
+    }
+
+    obtenerPrendas() {
+        if (typeof this.casaDeModas?.obtenerPorVista === 'function') {
+            return this.casaDeModas.obtenerPorVista('novia');
+        }
+        return this.prendasIniciales;
     }
 
     renderTarjetas() {
-        if (!this.prendas.length) {
+        const prendas = this.obtenerPrendas();
+        if (!prendas.length) {
             return `<p class="mensaje-vacio">Por el momento no hay diseños disponibles en la colección de Novia.</p>`;
         }
-        return this.prendas
+        return prendas
             .map((pieza) => TarjetaPrenda.render(pieza))
             .join('');
     }

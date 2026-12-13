@@ -10,20 +10,31 @@ const FILTROS_COLECCION = [
 export class VistaColecciones {
     constructor(datos = {}) {
         this.casaDeModas = datos.casaDeModas ?? null;
-        this.prendas = Array.isArray(datos.prendas)
-            ? datos.prendas
-            : this.casaDeModas?.obtenerTodas?.() ?? [];
+        this.prendasIniciales = Array.isArray(datos.prendas) ? datos.prendas : null;
         this.filtroActual = datos.filtroInicial ?? 'todas';
+        this.onVerDetalle = typeof datos.onVerDetalle === 'function'
+            ? datos.onVerDetalle
+            : null;
+    }
+
+    obtenerCatalogoActual() {
+        if (typeof this.casaDeModas?.obtenerTodas === 'function') {
+            return this.casaDeModas.obtenerTodas();
+        }
+        if (Array.isArray(this.casaDeModas?.prendas)) {
+            return this.casaDeModas.prendas.filter((p) => p.activo !== false);
+        }
+        return Array.isArray(this.prendasIniciales) ? this.prendasIniciales : [];
     }
 
     obtenerPrendasFiltradas() {
         if (this.filtroActual === 'todas') {
-            return this.prendas;
+            return this.obtenerCatalogoActual();
         }
-        if (this.casaDeModas?.obtenerPorVista) {
+        if (typeof this.casaDeModas?.obtenerPorVista === 'function') {
             return this.casaDeModas.obtenerPorVista(this.filtroActual);
         }
-        return this.prendas.filter((pieza) => pieza.claveVista === this.filtroActual);
+        return this.obtenerCatalogoActual().filter((pieza) => pieza.claveVista === this.filtroActual);
     }
 
     renderFiltros() {
@@ -81,6 +92,18 @@ export class VistaColecciones {
                 this.filtroActual = nuevaClave;
                 contenedorPrincipal.innerHTML = this.render();
                 this.despuesDeRenderizar(contenedorPrincipal);
+            });
+        });
+
+        const botonesDetalle = contenedorPrincipal.querySelectorAll('[data-ver-detalle]');
+        botonesDetalle.forEach((boton) => {
+            boton.addEventListener('click', () => {
+                const idPrenda = boton.dataset.verDetalle;
+                const catalogo = this.obtenerCatalogoActual();
+                const prendaSeleccionada = catalogo.find((p) => String(p.id) === String(idPrenda));
+                if (prendaSeleccionada && this.onVerDetalle) {
+                    this.onVerDetalle(prendaSeleccionada, 'colecciones');
+                }
             });
         });
     }

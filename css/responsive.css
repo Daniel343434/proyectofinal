@@ -1,0 +1,123 @@
+/* Escritorio (PC): ocultar botón hamburguesa por defecto */
+header .btn-menu,
+.btn-menu {
+    display: none !important;
+}
+
+/* Tablets y pantallas medianas */
+@media (max-width: 900px) {
+    .grid-destacados {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .layout-atelier,
+    .layout-tecnicas,
+    .layout-detalle-prenda {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-tecnica {
+        position: static;
+    }
+
+    .vista-maison {
+        padding: 1.75rem 1.5rem;
+        gap: 1.75rem;
+    }
+}
+
+/* Móviles: menú oculto hasta tocar .btn-menu y se cierra al elegir una vista */
+@media (max-width: 768px) {
+
+    html,
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+    }
+
+    header {
+        flex-wrap: wrap;
+        gap: 0.5rem 0.75rem;
+        padding: 0.75rem 1rem;
+    }
+
+    header h1 {
+        font-size: 1.2rem;
+        text-align: left;
+    }
+
+    header .btn-menu,
+    .btn-menu {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 1001;
+    }
+
+    .contenedor {
+        display: flex;
+        flex-direction: column;
+        flex: 1 0 auto;
+        min-height: 0;
+        overflow: visible;
+        position: relative;
+    }
+
+    #menu-principal,
+    .contenedor>nav {
+        display: none;
+        width: 100%;
+        max-height: 70vh;
+        overflow-y: auto;
+        padding: 0.75rem 1rem;
+        z-index: 1000;
+    }
+
+    body.menu-abierto #menu-principal,
+    body.menu-abierto .contenedor>nav,
+    #menu-principal.is-open,
+    .contenedor>nav.is-open {
+        display: flex;
+    }
+
+    main {
+        padding: 1rem;
+        overflow: visible;
+    }
+
+    .vista-maison {
+        padding: 1rem 0.5rem;
+        gap: 1.5rem;
+    }
+
+    .grid-destacados,
+    .grid-tecnicas,
+    .grid-eventos,
+    .fila-campos,
+    .grid-medidas {
+        grid-template-columns: 1fr;
+    }
+
+    .lista-desglose li,
+    .total-cotizacion,
+    .tarjeta-cotizacion {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+}

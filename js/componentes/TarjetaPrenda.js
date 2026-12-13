@@ -15,6 +15,13 @@ export class TarjetaPrenda {
                 <h3>${pieza.nombre}</h3>
                 <p>${pieza.detalle}</p>
                 <p class="precio-dato">${pieza.precio}</p>
+                <button
+    type="button"
+    class="btn-secundario btn-detalle-prenda"
+    data-ver-detalle="${pieza.id}"
+>
+    Más información
+</button>
             </article>
         `;
     }
